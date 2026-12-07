@@ -1,0 +1,17 @@
+﻿node_modules/
+*.log
+srv.err
+srv.log
+server.log
+server.err
+_certprobe.js
+_start_err.txt
+_start_out.txt
+*.pfx
+.cert/
+_fix*.cjs
+_consolidate.cjs
+_chk.cjs
+_ping.cjs
+_fixterm.cjs
+_fixsim*.cjs

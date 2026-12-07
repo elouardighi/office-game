@@ -1,0 +1,270 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Northwind Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game">
+    <canvas id="c"></canvas>
+    <div id="vignette"></div>
+
+    <!-- â”€â”€ in-game HUD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <div id="hud" class="dim">
+      <div class="card top-left">
+        <div class="brand">
+          <div class="logo">N</div>
+          <div>
+            <div class="brand-name">Northwind</div>
+            <div class="brand-sub">Office Â· Floor 3</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="clock-row">
+          <span class="dot"></span>
+          <span id="clock">09:00</span>
+          <span class="am">AM</span>
+        </div>
+      </div>
+
+      <div class="card meters">
+        <div class="meter">
+          <span class="meter-label">Focus</span>
+          <div class="bar"><i id="focusBar" style="width:72%"></i></div>
+        </div>
+        <div class="meter">
+          <span class="meter-label">Hydration</span>
+          <div class="bar water"><i id="waterBar" style="width:58%"></i></div>
+        </div>
+      </div>
+
+            <div id="simHud" class="sim-hud">
+        <div class="sim-hud-row">
+          <span class="sim-hud-label">??</span>
+          <span id="moneyHud">$250</span>
+          <span class="sim-hud-label">??</span>
+          <span id="heatHud">8%</span>
+          <span class="sim-hud-label">?</span>
+          <span id="levelHud">Lv 1</span>
+          <span class="sim-hud-label">XP</span>
+          <span id="xpHud">0</span>
+        </div>
+        <div class="sim-hud-row">
+          <span class="sim-hud-label">Missions</span>
+          <span id="activeMissions">0</span>
+          <span class="sim-hud-label">active</span>
+          <span id="availableMissions">0</span>
+          <span class="sim-hud-label">open</span>
+        </div>
+        <div class="sim-hud-row sim-hud-timers" id="missionTimers"></div>
+        <div class="sim-hud-row">
+          <span class="sim-hud-label">Team</span>
+          <span id="teamObjective" class="sim-objective">Earn $1000</span>
+        </div>
+        <div class="sim-hud-row">
+          <span class="sim-hud-label">Log</span>
+          <span id="simLog"></span>
+        </div>
+        <div class="sim-event hidden" id="simEventBanner"></div>
+        <button class="sim-btn sim-resolve hidden" id="resolveEventBtn">Resolve event</button>
+      </div>
+
+      <div id="netBadge" class="hidden"><span class="live"></span><span id="netCount">1</span> in the office</div>
+      <div id="voiceBadge" class="hidden"><span class="mic"><i></i></span><span id="voiceText">Hold V to talk</span></div>
+
+      <div id="toasts"></div>
+
+      <div id="zoomBadge">Ã—1.00</div>
+
+      <div class="controls">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk</span>
+        <span class="sep"></span>
+        <span><kbd>Shift</kbd> run</span>
+        <span class="sep"></span>
+        <span><kbd>E</kbd> sit / use PC</span>
+        <span class="sep"></span>
+        <span><span class="wheel"><i></i></span> scroll to zoom</span>
+        <span class="sep"></span>
+        <span><kbd>Esc</kbd> menu</span>
+      </div>
+    </div>
+
+    <!-- â”€â”€ main menu â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <div id="menu">
+      <div class="menu-scrim"></div>
+
+      <!-- main -->
+      <section class="screen active" id="scr-main">
+        <div class="menu-card">
+          <div class="menu-logo">N</div>
+          <h1>Northwind Office</h1>
+          <p class="tagline">A small top-down office for people who miss the office.</p>
+
+          <label class="field">
+            <span>Your name</span>
+            <input id="playerName" type="text" maxlength="16" placeholder="Coworker" spellcheck="false" />
+          </label>
+
+          <button class="customise-btn" type="button" data-action="customise">
+            <span class="swatch" id="mainSwatch"></span>
+            <span class="customise-text">Customise character</span>
+            <span class="customise-arrow">â†’</span>
+          </button>
+
+          <div class="menu-buttons">
+            <button class="btn primary" data-action="single">
+              <span class="btn-title">Single Player</span>
+              <span class="btn-sub">wander around on your own</span>
+            </button>
+            <button class="btn" data-action="host">
+              <span class="btn-title">Host Game</span>
+              <span class="btn-sub">open this office to other people</span>
+            </button>
+            <button class="btn" data-action="join">
+              <span class="btn-title">Join Game</span>
+              <span class="btn-sub">connect to a friend's office</span>
+            </button>
+          </div>
+
+          <div class="form-error" id="mainError"></div>
+
+          <div class="menu-keys">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk</span>
+            <span><kbd>Shift</kbd> run</span>
+            <span><kbd>E</kbd> sit / use PC</span>
+            <span>scroll to zoom</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- join -->
+      <section class="screen" id="scr-join">
+        <div class="menu-card">
+          <h1 class="sm">Join a game</h1>
+          <p class="tagline">Type the address the host shared with you.</p>
+
+          <label class="field">
+            <span>Server address</span>
+            <input id="joinAddress" type="text" placeholder="192.168.1.42:8123" spellcheck="false" autocomplete="off" />
+          </label>
+
+          <div class="form-error" id="joinError"></div>
+
+          <div class="screen-actions">
+            <button class="btn ghost" data-action="back">Back</button>
+            <button class="btn primary" id="connectBtn" data-action="connect">Connect</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- character customiser -->
+      <section class="screen" id="scr-custom">
+        <div class="menu-card wide">
+          <div class="custom-layout">
+            <div class="preview-col">
+              <canvas id="preview"></canvas>
+              <div class="preview-caption">Live preview</div>
+            </div>
+
+            <div class="options-col">
+              <h1 class="sm">Your character</h1>
+              <p class="tagline">This is how everyone else will see you.</p>
+              <div class="tabs" id="customTabs"></div>
+              <div class="tab-body" id="customBody"></div>
+            </div>
+          </div>
+
+          <div class="screen-actions">
+            <button class="btn ghost" data-action="back">Back</button>
+            <button class="btn primary" data-action="done">Looks good</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- lobby -->
+      <section class="screen" id="scr-lobby">
+        <div class="menu-card">
+          <div class="live-head"><span class="live"></span><span id="lobbyState">Lobby</span></div>
+          <h1 class="sm" id="lobbyTitle">Your office is open</h1>
+          <p class="tagline" id="lobbySub">Share the address below.</p>
+
+          <div class="host-share" id="hostShare">
+            <div class="address-list" id="hostAddress"></div>
+            <p class="hint">Others open one of these links, or choose <b>Join Game</b> and enter it.</p>
+          </div>
+
+          <div class="players-title">Players <span id="playerCount">1</span></div>
+          <ul class="player-list" id="playerList"></ul>
+
+          <div class="sim-hud" id="lobbySimHud">
+            <div class="sim-hud-row">
+              <span class="sim-hud-label">ðŸ’µ</span>
+              <span id="lobbyMoney">$250</span>
+              <span class="sim-hud-label">ðŸ”¥</span>
+              <span id="lobbyHeat">8%</span>
+            </div>
+            <div class="sim-hud-row">
+              <span class="sim-hud-label">â­</span>
+              <span id="lobbyLevel">Lv 1</span>
+              <span class="sim-hud-label">XP</span>
+              <span id="lobbyXp">0</span>
+            </div>
+          </div>
+
+          <p class="wait-note hidden" id="waitNote">The host will start the game when everyone is ready.</p>
+
+          <div class="screen-actions">
+            <button class="btn ghost" data-action="back">Leave</button>
+            <button class="btn primary" id="startGameBtn" data-action="start">Start Game</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- â”€â”€ pause â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+    <div id="pause" class="hidden">
+      <div class="pause-card">
+        <h2>Paused</h2>
+        <button class="btn primary" data-action="resume">Resume</button>
+        <button class="btn ghost" data-action="quit">Leave game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- â”€â”€ in-game desktop PC â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <div id="desktop" class="hidden">
+    <div class="desk-wallpaper"></div>
+    <div class="desk-surface" id="deskSurface">
+      <div class="desk-icons" id="deskIcons"></div>
+      <div id="deskWindows" class="desk-windows"></div>
+      <div id="deskStartMenu" class="desk-startmenu hidden"></div>
+      <div id="deskMatrix" class="desk-matrix hidden"></div>
+      <div class="desk-taskbar">
+        <button id="deskStartBtn" class="desk-start"><span class="start-glyph">âŠž</span><span>Start</span></button>
+        <div class="desk-tasks" id="deskTasks"></div>
+        <div class="desk-tray">
+          <span id="deskClock">9:00 AM</span>
+          <button id="deskClose" class="desk-traybtn" title="Leave the desk (Esc)">âœ•</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- desktop -->
+    <script type="module" src="js/main.js?v=13"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
