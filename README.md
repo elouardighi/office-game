@@ -143,3 +143,10 @@ office-game/
 ```
 
 Everything is drawn procedurally — there are no image assets.
+
+
+## Play online (GitHub Pages)
+
+Static/single-player demo: https://elouardighi.github.io/office-game/
+
+> Multiplayer/voice/server-authoritative sim require running the Node server locally (`node server/server.js`). On GitHub Pages, use **Single Player**.
