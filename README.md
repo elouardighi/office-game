@@ -150,3 +150,18 @@ Everything is drawn procedurally — there are no image assets.
 Static/single-player demo: https://elouardighi.github.io/office-game/
 
 > Multiplayer/voice/server-authoritative sim require running the Node server locally (`node server/server.js`). On GitHub Pages, use **Single Player**.
+
+## Public multiplayer (free hosting)
+
+GitHub Pages is static-only. To make Host/Join work publicly, deploy the Node server:
+
+### Render (free)
+1. Push this repo to GitHub (already done).
+2. On Render, create a **Web Service** from this repo.
+3. Build command: `npm install --ignore-scripts || true`
+4. Start command: `node server/server.js`
+5. Open the Render URL and use **Host Game**.
+
+Or use the Render blueprint: https://render.com/deploy?repo=https://github.com/elouardighi/office-game
+
+> Note: free instances may sleep when idle; first load can take ~30-60s.
